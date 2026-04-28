@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justin Singer | Accounting Portfolio</title>
+    <style>
+        :root {
+            --neon-red: #CC0033;
+            --deep-black: #050505;
+            --text-gray: #e0e0e0;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            background-color: var(--deep-black); 
+            color: var(--text-gray); 
+        }
+
+        #landing { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        
+        .profile-img { 
+            width: 200px; height: 200px; border-radius: 50%; 
+            border: 4px solid var(--neon-red); object-fit: cover; 
+            margin-bottom: 20px; box-shadow: 0 0 20px rgba(204, 0, 51, 0.5);
+        }
+        
+        h1 { font-size: 3.5rem; color: var(--neon-red); text-shadow: 0 0 10px var(--neon-red); margin-bottom: 0.5rem;}
+        h2 { color: var(--neon-red); border-bottom: 2px solid var(--neon-red); display: inline-block; padding-bottom: 5px; }
+        
+        nav { display: none; padding: 20px; text-align: center; background: #111; border-bottom: 2px solid var(--neon-red); }
+        nav button { background: none; border: none; padding: 10px 20px; cursor: pointer; font-size: 1rem; color: var(--text-gray); font-weight: bold; }
+        nav button:hover { color: var(--neon-red); }
+
+        .content-section { display: none; padding: 40px; max-width: 800px; margin: auto; line-height: 1.6; }
+        .active { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        /* About Section Gallery */
+        .image-gallery { display: flex; gap: 15px; margin-bottom: 20px; }
+        .image-gallery img { width: 48%; height: 250px; object-fit: cover; border-radius: 8px; border: 2px solid var(--neon-red); }
+
+        .card { background: #1a1a1a; padding: 20px; margin-bottom: 20px; border-left: 4px solid var(--neon-red); }
+        .card h3 { margin: 0; color: white; }
+        .card p { margin: 5px 0; color: #bbb; }
+        ul { margin: 10px 0; padding-left: 20px; color: #bbb; }
+
+        .btn-large { background: transparent; color: var(--neon-red); padding: 15px 30px; border: 2px solid var(--neon-red); cursor: pointer; font-size: 1.2rem; text-transform: uppercase; }
+        .btn-large:hover { background: var(--neon-red); color: white; }
+    </style>
+</head>
+<body>
+
+    <div id="landing">
+        <img src="Assets/ProfilePic.jpeg" alt="Justin Singer" class="profile-img">
+        <h1>Justin Singer</h1>
+        <p>Accounting Major | Rutgers Business School Class of 2027</p>
+        <button class="btn-large" onclick="showSection('about')">Enter Portfolio</button>
+    </div>
+
+    <nav id="nav-menu">
+        <button onclick="showSection('landing')">Home</button>
+        <button onclick="showSection('about')">About</button>
+        <button onclick="showSection('work')">Experience & Education</button>
+        <button onclick="showSection('contact')">Contact</button>
+    </nav>
+
+    <div id="about" class="content-section">
+        <h2>About Me</h2>
+        <div class="image-gallery">
+            <img src="Assets/About1.jpeg" alt="Justin playing sports">
+            <img src="Assets/About2.jpeg" alt="Justin with Joey">
+        </div>
+        <p>I view accounting as the language of business. As a Junior at Rutgers Business School, I am deep in the study of financial reporting, audit, and strategic decision-making, preparing to sit for the CPA exam upon graduation.</p>
+        <p>When I'm not studying, I'm a Jersey native who values hard work. Whether it's at the gym, on the golf course, playing pickleball, or supporting the Yankees and Knicks, I'm always staying active. My favorite way to unwind is rewatching <em>The Sopranos</em>, and I'm a proud dog owner of my Yorkie, Joey.</p>
+    </div>
+
+    <div id="work" class="content-section">
+        <h2>Experience</h2>
+        <div class="card">
+            <h3>Operations Assistant Intern</h3>
+            <p><strong>Toms River Door & Window</strong> | May 2025 - July 2025</p>
+            <ul>
+                <li>Managed scheduling for 50+ weekly sales, installation, and service appointments in MarketSharp.</li>
+                <li>Maintained inventory records for 100+ product deliveries/month with 100% documentation accuracy.</li>
+                <li>Monitored showroom inventory and tracked product removals to keep records current.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Summer Camp Counselor</h3>
+            <p><strong>Freehold Township Recreational Summer Camp</strong> | June 2020 - Present</p>
+            <ul>
+                <li>Supervised and coordinated daily schedules for 80+ campers, ensuring safety and organization.</li>
+                <li>Served as a primary point of contact for resolving issues, demonstrating professionalism and conflict resolution.</li>
+                <li>Facilitated event planning and execution to promote a positive and engaging program experience.</li>
+            </ul>
+        </div>
+
+        <h2 style="margin-top: 30px;">Education</h2>
+        <div class="card">
+            <h3>Rutgers University - Rutgers Business School</h3>
+            <p><strong>Bachelor of Science in Accounting</strong> | Expected Dec 2027</p>
+            <p>Awards: Dean's List</p>
+            <p><strong>Relevant Coursework:</strong> Financial/Managerial/Intermediate Accounting, Cost Accounting, Micro/Macroeconomics, Statistics for Business, Operations Management, Computer Applications for Business.</p>
+            <p><strong>Activities:</strong> Accounting Association, Pickleball Club, Intramural Softball and Basketball.</p>
+        </div>
+    </div>
+
+    <div id="contact" class="content-section">
+        <h2>Contact</h2>
+        <p>Email: <a href="mailto:your.email@rutgers.edu" style="color: var(--neon-red);">your.email@rutgers.edu</a></p>
+        <p>LinkedIn: <a href="https://www.linkedin.com/in/justin-singer-405389291" style="color: var(--neon-red);" target="_blank">linkedin.com/in/justin-singer-405389291</a></p>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            const landing = document.getElementById('landing');
+            const nav = document.getElementById('nav-menu');
+            if (sectionId === 'landing') {
+                landing.style.display = 'flex'; nav.style.display = 'none';
+                document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
+            } else {
+                landing.style.display = 'none'; nav.style.display = 'block';
+                document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
+                document.getElementById(sectionId).classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
